@@ -24,14 +24,14 @@ struct Tables {
 macro_rules! builder {
     ($name:ident, $cr:ident, $len:expr) => {
         fn $name(progress: &str) -> Vec<[u8; $len]> {
-            use $cr::elliptic_curve::sec1::ToEncodedPoint;
+            use $cr::elliptic_curve::sec1::ToSec1Point;
             use $cr::ProjectivePoint;
             let g = ProjectivePoint::GENERATOR;
             let mut cur = g; // d = 1
             let mut out: Vec<[u8; $len]> = Vec::with_capacity(MAXD as usize);
             for d in 1..=MAXD {
                 let aff = cur.to_affine();
-                let ep = aff.to_encoded_point(true); // compressed
+                let ep = aff.to_sec1_point(true); // compressed
                 let b = ep.as_bytes();
                 let mut arr = [0u8; $len];
                 arr.copy_from_slice(b);
