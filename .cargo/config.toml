@@ -1,0 +1,3 @@
+# Skip crate versions published less than 24 hours ago (needs Cargo 1.100 or later; older ones ignore this).
+[registry]
+global-min-publish-age = "24 hours"
